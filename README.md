@@ -43,6 +43,21 @@ This repository is a single plugin, not a marketplace of plugins — `plugin.jso
 2. Keep the `description` specific enough that a client can determine when the skill applies.
 3. Put supporting files in a `references/` subfolder next to the skill's `SKILL.md`, and link each from `SKILL.md` with a one-line summary. Write every reference as an ADR named with a skill-specific prefix and number (for example `CODE-0001-...`, `SCALA-0001-...`, `GIT-0001-...`).
 4. Follow the `code-development` skill's conventions in this repository too — for example, avoid hard-wrapping markdown prose.
+5. Bump the plugin version for every change to a skill or its references (see [Versioning](#versioning)).
+
+## Versioning
+
+Clients may detect plugin updates by comparing version numbers, so a change to a skill or its references that keeps the old version may not reach existing installations. Follow [Semantic Versioning](https://semver.org/):
+
+- **Major** — breaking changes, such as removing or renaming a skill or changing a convention in a way that invalidates existing work.
+- **Minor** — new skills or new backward-compatible capabilities in an existing skill.
+- **Patch** — wording fixes and clarifications that do not change behavior.
+
+Keep the version identical in all three places in the same commit as the change:
+
+- `version` in `plugin.json`.
+- `metadata.version` in `.github/plugin/marketplace.json`.
+- `plugins[0].version` in `.github/plugin/marketplace.json`.
 
 ## Why `marketplace.json`?
 

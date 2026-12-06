@@ -2,21 +2,76 @@
 name: spec-driven-development
 user-invocable: true
 description: |
-   **WORKFLOW SKILL** — Interview the user about specification changes and generate one or more standalone SPEC.md documents (one per spec folder) that serve as a high-level overview of the component or process: contract, behavior, and business intent, captured as user stories and EARS-notation acceptance criteria. Technical architecture, diagrams, and implementation-level detail live in companion documents (DESIGN.md, DOMAIN.md, DATABASE.md, KAFKA.md, CONVENTIONS.md). The agent uses SPEC.md plus companion documents together for planning and code generation.
+   **WORKFLOW SKILL** — Interview the user about specification changes and generate one or more standalone SPEC.md documents (one per spec folder) that serve as a high-level overview of the component or process: contract, behavior, and business intent, captured as user stories and EARS-notation acceptance criteria. Technical architecture, diagrams, and implementation-level detail live in companion documents (DESIGN.md, DOMAIN.md, DATABASE.md, KAFKA.md, CONVENTIONS.md). Every change to code and/or SPEC goes through a Change Record that defines the SPEC changes and captures major technical decisions. The agent uses SPEC.md plus companion documents together for planning and code generation.
 ---
 
 # Spec-Driven Development Skill
 
 ## Purpose
 
-Capture each specification as a SPEC.md per spec folder — *what* the component does and *why*, in plain business language — plus purpose-built companion documents for implementation detail. Use both together to plan and generate code.
+Capture each specification as a SPEC.md per spec folder — *what* the component does and *why*, in plain business language — plus purpose-built companion documents for implementation detail. Use both together to plan and generate code. Every change to code and/or SPEC is introduced through a Change Record (see below): the SPEC describes the current state, the Change Record describes how and why it changes.
+
+## Change Records
+
+**Rule:** no change to code or to any SPEC/companion document is made without a Change Record. This includes code-only changes (refactorings, bug fixes, dependency upgrades) — those record "no SPEC change" explicitly, so the decision not to touch the contract is itself reviewed. The only exceptions are changes with no behavioral or documentation impact, such as typo fixes or formatting-only edits.
+
+A Change Record (CR) is the single place where the change narrative lives. SPEC.md stays a statement of current behavior; the CR defines the delta. Its focus is the SPEC changes; major technical decisions are captured briefly alongside them.
+
+- **Location** — `/docs/changes/CR-NNNN-<kebab-case-title>.md`, numbered sequentially (four digits, never reused). One CR per coherent change; it may touch several specs.
+- **Status** — `Draft` → `Approved` → `Implemented` (or `Rejected`/`Superseded`). Code generation starts only from an `Approved` CR. Set `Implemented` once SPEC.md and code are both updated.
+- **Immutability** — an `Implemented` CR is not edited afterwards; a later change gets a new CR that references it.
+- **SPEC changes are exact** — each affected requirement is listed with the full before/after acceptance criteria, so the CR can be applied to SPEC.md mechanically and reviewed without diffing.
+- **Technical decisions** — record only *major* decisions (hard to reverse, cross-cutting, or with real alternatives). Keep them short; link to or propose an ADR (`/docs/adr`) rather than duplicating its reasoning.
+
+### Change Record Template
+
+```markdown
+# CR-NNNN — [Change Title]
+
+## Status
+
+Draft | Approved | Implemented | Rejected | Superseded by CR-NNNN
+
+## Summary
+
+One short paragraph: what changes and why (business trigger or problem).
+
+## Spec Changes
+
+One subsection per affected spec file, linked by path. For a change with no SPEC impact, write "None" and one sentence justifying why the contract is unaffected.
+
+### [`/docs/specs/spec-<name>/SPEC.md`](path)
+
+`#### Added | Modified | Removed — REQ-N — Title` per requirement. For Modified, show **Before** and **After** acceptance criteria (EARS notation, same rules as SPEC.md). For Added, show the full requirement. For Removed, state the reason. Use the same format for changes to Glossary, Scope, Non-Functional Requirements, Constraints and Assumptions, and Open Decisions entries.
+
+## Companion Document Changes  *(optional)*
+
+Affected DESIGN.md / DOMAIN.md / DATABASE.md / KAFKA.md / CONVENTIONS.md — one bullet each stating what changes. Source-level detail is allowed here.
+
+## Major Technical Decisions  *(optional — only when a major decision is made)*
+
+Per decision: **Decision** (one line), **Rationale**, **Alternatives considered**, and a link to the ADR if one is created or applies.
+
+## Impact
+
+Code areas affected, migrations/backward-compatibility concerns, rollout notes.
+
+## Open Questions  *(optional)*
+
+Unresolved items blocking approval.
+
+## Related
+
+Links to related CRs, specs, ADRs.
+```
 
 ## Workflow
 
-1. **Interview** — for each spec, clarify: title/scope (in/out), domain terms needing a Glossary entry, feature summary and business value, whether a User Story framing fits, requirements and their acceptance criteria (EARS notation), applicable non-functional requirement categories (performance, security, usability, reliability), technical/business constraints and assumptions, related specs, which companion documents are needed, and whether DESIGN.md is warranted (architecture, diagrams, or implementation-level logic worth documenting).
-2. **Draft** — write SPEC.md (see template below) in `/docs/specs/spec-<name>/SPEC.md`. For two or more independently contractable tracks in one folder, write one `UPPER_SNAKE_CASE.md` per track instead, cross-linked via Related Specs. Put implementation detail in companion documents in the same folder, referenced from SPEC.md's Related Docs — never duplicated across documents.
-3. **Review** — present drafts, revise until finalized.
-4. **Plan/Execute** — use SPEC.md, companion docs, and relevant ADRs (`/docs/adr`) to plan and generate code.
+1. **Interview** — for each change, clarify: what is changing and why (business trigger), whether the SPEC contract is affected (new, modified, or removed requirements) or the change is code-only, affected specs and companion documents, major technical decisions and the alternatives considered, and impact/compatibility concerns. For new or modified specs, also clarify: title/scope (in/out), domain terms needing a Glossary entry, feature summary and business value, whether a User Story framing fits, requirements and their acceptance criteria (EARS notation), applicable non-functional requirement categories (performance, security, usability, reliability), technical/business constraints and assumptions, related specs, which companion documents are needed, and whether DESIGN.md is warranted (architecture, diagrams, or implementation-level logic worth documenting).
+2. **Change Record** — draft the CR (see template above) in `/docs/changes/`, with status `Draft`. Define every SPEC change in it before touching SPEC.md or code. Present it for review and revise until the user approves; then set it to `Approved`.
+3. **Apply SPEC changes** — update SPEC.md (see template below) in `/docs/specs/spec-<name>/SPEC.md` and the affected companion documents exactly as the approved CR defines. For two or more independently contractable tracks in one folder, write one `UPPER_SNAKE_CASE.md` per track instead, cross-linked via Related Specs. Put implementation detail in companion documents in the same folder, referenced from SPEC.md's Related Docs — never duplicated across documents. If the CR needs to deviate, update the CR first.
+4. **Plan/Execute** — use the approved CR, SPEC.md, companion docs, and relevant ADRs (`/docs/adr`) to plan and generate code.
+5. **Close** — verify the code and SPEC match the CR, then set its status to `Implemented`. Reference the CR number in the commit message.
 
 ## Specification Template
 
@@ -82,7 +137,7 @@ Links to companion documents (including DESIGN.md, when present) and source file
 - Follow the markdown formatting conventions (this plugin's `code-development` skill) — no manual line-wrapping in markdown files.
 - Do not invent sections beyond the template above (no "Implementation Plan", "Agent Responsibilities", "Architecture", "Diagrams", etc.) — planning belongs in the conversation or a task tracker, and technical architecture/diagrams belong in DESIGN.md, not the spec.
 - No source-level types or signatures in SPEC.md, ever — that detail belongs in the companion documents below.
-- State current behavior as fact, not as a change narrative. Write what the system does, not the history of how it got there — avoid words like "now", "was added", "used to be", "revisit once implemented". When a change lands, edit the affected section(s) to read as if they were always true; don't append a note describing the change.
+- State current behavior as fact, not as a change narrative. Write what the system does, not the history of how it got there — avoid words like "now", "was added", "used to be", "revisit once implemented". When a change lands, edit the affected section(s) to read as if they were always true; don't append a note describing the change. The change narrative (before/after, rationale) belongs in the Change Record, never in SPEC.md or companion documents.
 - Describe behavior, not the code path that produces it — no "the handler consults", "the actor calls", "the request flows through". State the rule or outcome directly (e.g. "a reservation may only draw on points while a period is effective") rather than narrating which component does the consulting.
 
 ## Companion Documents
@@ -165,6 +220,8 @@ Do not invent sections beyond this template. Never restate SPEC.md content (requ
 
 - "Start a new spec-driven development session."
 - "Add a new specification for the user registration flow."
+- "Create a Change Record for adding a retry limit to the payment flow."
+- "I want to refactor the order service — set up the Change Record first."
 
 ## Related Customizations
 

@@ -61,6 +61,13 @@ Keep the version identical in all three places in the same commit as the change:
 - `metadata.version` in `.github/plugin/marketplace.json`.
 - `plugins[0].version` in `.github/plugin/marketplace.json`.
 
+## Releasing
+
+After the version-bump commit is pushed to `main`, publish a release for it:
+
+1. Tag the commit with the version prefixed by `v` and push the tag: `git tag -a v<version> -m "Release <version>"`, then `git push origin v<version>`.
+2. Create the GitHub release from that tag with `gh release create v<version> --title "v<version>" --notes "<notes>" --verify-tag --latest`. Summarize the changes in the notes and link the Change Records in `docs/changes/` that went into the release.
+
 ## Why `marketplace.json`?
 
 The [Agent Plugins specification](https://agent-plugins.org/specification) defines only the portable plugin package itself (`plugin.json`, `skills/`, `mcp.json`); it explicitly leaves distribution, installation, and discovery to each client. A marketplace index format isn't standardized yet — it's an open, unresolved proposal in the spec's own discussion tracker. `.github/plugin/marketplace.json` here exists solely so GitHub Copilot CLI can register and browse this repository as a marketplace ahead of its removal of direct repo installs; it has no bearing on the plugin's portability or spec conformance.

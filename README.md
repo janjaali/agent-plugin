@@ -33,6 +33,7 @@ plugin.json                       # Agent Plugins manifest ($schema: https://age
 skills/<skill-name>/SKILL.md      # Skill definition (YAML frontmatter: name, description)
 skills/<skill-name>/...           # Optional supporting files (for example, references/ with ADRs for code-development, git-development and scala-development)
 .github/plugin/marketplace.json   # Copilot CLI marketplace wrapper, not part of the Agent Plugins spec
+docs/changes/CR-NNNN-*.md         # Change Records for every change to a skill or its references
 ```
 
 This repository is a single plugin, not a marketplace of plugins — `plugin.json` sits at the repository root and every skill is a subdirectory of `skills/`.
@@ -43,7 +44,8 @@ This repository is a single plugin, not a marketplace of plugins — `plugin.jso
 2. Keep the `description` specific enough that a client can determine when the skill applies.
 3. Put supporting files in a `references/` subfolder next to the skill's `SKILL.md`, and link each from `SKILL.md` with a one-line summary. Write every reference as an ADR named with a skill-specific prefix and number (for example `CODE-0001-...`, `SCALA-0001-...`, `GIT-0001-...`).
 4. Follow the `code-development` skill's conventions in this repository too — for example, avoid hard-wrapping markdown prose.
-5. Bump the plugin version for every change to a skill or its references (see [Versioning](#versioning)).
+5. Before changing a skill or its references, write a Change Record in `docs/changes/` as defined by the `spec-driven-development` skill (`CR-NNNN-<UPPER-KEBAB-TITLE>.md`) and get it approved. Mark it `Implemented` in the commit that makes the change.
+6. Bump the plugin version for every change to a skill or its references, and name the new version in the Change Record (see [Versioning](#versioning)).
 
 ## Versioning
 

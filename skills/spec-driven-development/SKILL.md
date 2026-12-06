@@ -17,7 +17,7 @@ Capture each specification as a SPEC.md per spec folder — *what* the component
 
 A Change Record (CR) is the single place where the change narrative lives. SPEC.md stays a statement of current behavior; the CR defines the delta. Its focus is the SPEC changes; major technical decisions are captured briefly alongside them.
 
-- **Location** — `/docs/changes/CR-NNNN-<kebab-case-title>.md`, numbered sequentially (four digits, never reused). One CR per coherent change; it may touch several specs.
+- **Location** — `/docs/changes/CR-NNNN-<UPPER-KEBAB-TITLE>.md` (uppercase basename, per the markdown formatting conventions), numbered sequentially (four digits, never reused). One CR per coherent change; it may touch several specs.
 - **Status** — `Draft` → `Approved` → `Implemented` (or `Rejected`/`Superseded`). Code generation starts only from an `Approved` CR. Set `Implemented` once SPEC.md and code are both updated.
 - **Immutability** — an `Implemented` CR is not edited afterwards; a later change gets a new CR that references it.
 - **SPEC changes are exact** — each affected requirement is listed with the full before/after acceptance criteria, so the CR can be applied to SPEC.md mechanically and reviewed without diffing.

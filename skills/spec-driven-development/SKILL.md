@@ -18,8 +18,8 @@ Capture each specification as a SPEC.md per spec folder — *what* the component
 A Change Record (CR) is the single place where the change narrative lives. SPEC.md stays a statement of current behavior; the CR defines the delta. Its focus is the SPEC changes; major technical decisions are captured briefly alongside them.
 
 - **Location** — `/docs/changes/CR-NNNN-<UPPER-KEBAB-TITLE>.md` (uppercase basename, per the markdown formatting conventions), numbered sequentially (four digits, never reused). One CR per coherent change; it may touch several specs.
-- **Status** — `Draft` → `Approved` → `Implemented` (or `Rejected`/`Superseded`). Code generation starts only from an `Approved` CR. Set `Implemented` once SPEC.md and code are both updated.
-- **Immutability** — an `Implemented` CR is not edited afterwards; a later change gets a new CR that references it.
+- **Status** — `Draft` → `In Progress` → `Implemented`. A `Draft` CR is suggested before initial code changes are applied. Set it to `In Progress` when code changes are in review; code and CR may both be refined over multiple iterations. Set it to `Implemented` when the code changes and CR are done.
+- **Immutability** — an `Implemented` CR is not edited afterwards; a later change gets a new CR that references it. `Draft` and `In Progress` CRs remain adaptable.
 - **SPEC changes are exact** — each affected requirement is listed with the full before/after acceptance criteria, so the CR can be applied to SPEC.md mechanically and reviewed without diffing.
 - **Technical decisions** — record only *major* decisions (hard to reverse, cross-cutting, or with real alternatives). Keep them short; link to or propose an ADR (`/docs/adr`) rather than duplicating its reasoning.
 
@@ -30,7 +30,7 @@ A Change Record (CR) is the single place where the change narrative lives. SPEC.
 
 ## Status
 
-Draft | Approved | Implemented | Rejected | Superseded by CR-NNNN
+Draft | In Progress | Implemented
 
 ## Summary
 
@@ -58,7 +58,7 @@ Code areas affected, migrations/backward-compatibility concerns, rollout notes.
 
 ## Open Questions  *(optional)*
 
-Unresolved items blocking approval.
+Unresolved items blocking implementation or completion.
 
 ## Related
 
@@ -68,10 +68,11 @@ Links to related CRs, specs, ADRs.
 ## Workflow
 
 1. **Interview** — for each change, clarify: what is changing and why (business trigger), whether the SPEC contract is affected (new, modified, or removed requirements) or the change is code-only, affected specs and companion documents, major technical decisions and the alternatives considered, and impact/compatibility concerns. For new or modified specs, also clarify: title/scope (in/out), domain terms needing a Glossary entry, feature summary and business value, whether a User Story framing fits, requirements and their acceptance criteria (EARS notation), applicable non-functional requirement categories (performance, security, usability, reliability), technical/business constraints and assumptions, related specs, which companion documents are needed, and whether DESIGN.md is warranted (architecture, diagrams, or implementation-level logic worth documenting).
-2. **Change Record** — draft the CR (see template above) in `/docs/changes/`, with status `Draft`. Define every SPEC change in it before touching SPEC.md or code. Present it for review and revise until the user approves; then set it to `Approved`.
-3. **Apply SPEC changes** — update SPEC.md (see template below) in `/docs/specs/spec-<name>/SPEC.md` and the affected companion documents exactly as the approved CR defines. For two or more independently contractable tracks in one folder, write one `UPPER_SNAKE_CASE.md` per track instead, cross-linked via Related Specs. Put implementation detail in companion documents in the same folder, referenced from SPEC.md's Related Docs — never duplicated across documents. If the CR needs to deviate, update the CR first.
-4. **Plan/Execute** — use the approved CR, SPEC.md, companion docs, and relevant ADRs (`/docs/adr`) to plan and generate code.
-5. **Close** — verify the code and SPEC match the CR, then set its status to `Implemented`. Reference the CR number in the commit message.
+2. **Change Record** — draft the CR (see template above) in `/docs/changes/`, with status `Draft`. Define every SPEC change in it before touching SPEC.md or code.
+3. **Apply SPEC changes** — update SPEC.md (see template below) in `/docs/specs/spec-<name>/SPEC.md` and the affected companion documents according to the current CR. For two or more independently contractable tracks in one folder, write one `UPPER_SNAKE_CASE.md` per track instead, cross-linked via Related Specs. Put implementation detail in companion documents in the same folder, referenced from SPEC.md's Related Docs — never duplicated across documents. Refine the CR as needed to reflect decisions or discoveries during implementation.
+4. **Plan/Execute** — use the CR, SPEC.md, companion docs, and relevant ADRs (`/docs/adr`) to plan and generate code. When code changes are in review, set the CR status to `In Progress`; iterate on both the code and CR as needed.
+5. **Cross-check** — before setting the CR to `Implemented`, cross-check each modified or created SPEC against both the code changes and the CR. If the check finds a discrepancy, address it through code, CR, or SPEC changes as appropriate, then repeat the check. Keep the CR in `Draft` or `In Progress` until the SPEC, code, and CR are consistent.
+6. **Close** — once the cross-check confirms consistency, set the CR status to `Implemented`. The CR is immutable after this point. Reference the CR number in the commit message.
 
 ## Specification Template
 

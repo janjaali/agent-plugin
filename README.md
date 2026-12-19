@@ -4,6 +4,24 @@ A single, agent-agnostic [Agent Plugin](https://agent-plugins.org/) — an open,
 
 ## Installing
 
+```mermaid
+flowchart TD
+  claude("Claude Code"):::tool
+  copilot("Copilot CLI"):::tool
+  subgraph repo[agent-plugin]
+    claudeMarket@{ shape: doc, label: ".claude-plugin/marketplace.json" }
+    copilotMarket@{ shape: doc, label: ".github/plugin/marketplace.json" }
+    plugin@{ shape: docs, label: "plugin.json and skills/" }
+  end
+  claude --> claudeMarket --> plugin
+  copilot --> copilotMarket --> plugin
+  class claudeMarket,copilotMarket,plugin file
+  class repo container
+  classDef file fill:#27224A,stroke:#3FD4BE,stroke-width:2px,color:#FFFFFF
+  classDef tool fill:#27224A,stroke:#A78BFA,stroke-width:2px,color:#FFFFFF,rx:6,ry:6
+  classDef container fill:none,stroke:#878787,stroke-dasharray:5 4,rx:12,ry:12
+```
+
 ### GitHub Copilot CLI
 
 Copilot CLI is deprecating direct repo/URL/path plugin installs in favor of marketplace-based installs, so register this repository as a marketplace first, then install the plugin from it:

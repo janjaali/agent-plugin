@@ -1,0 +1,25 @@
+# Verifies that every place naming the plugin version agrees, see
+# .github/scripts/verify-versions.py.
+name: Verify versions
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # A tag push also checks that the tag names the released version.
+      - name: Compare versions
+        run: >
+          python3 .github/scripts/verify-versions.py
+          ${{ github.ref_type == 'tag' && '"$GITHUB_REF_NAME"' || '' }}

@@ -73,6 +73,8 @@ Keep the version identical in all three places in the same commit as the change:
 - `metadata.version` in `.github/plugin/marketplace.json`.
 - `plugins[0].version` in `.github/plugin/marketplace.json`.
 
+The `Verify versions` GitHub Actions workflow fails when these differ, or when a `v*` tag does not name the version.
+
 ## Releasing
 
 After the version-bump commit is pushed to `main`, publish a release for it:

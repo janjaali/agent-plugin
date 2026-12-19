@@ -15,6 +15,17 @@ copilot plugin install janjaali-agent-plugin@janjaali-agent-plugin
 
 `.github/plugin/marketplace.json` is what makes `marketplace add` work — it's a Copilot CLI-specific discovery file, not part of the Agent Plugins specification (see [Why `marketplace.json`?](#why-marketplacejson) below). Its single entry points at `.` (the repository root), since this repository is one plugin, not a catalog of several.
 
+### Claude Code
+
+Register this repository as a marketplace, then install the plugin from it:
+
+```sh
+claude plugin marketplace add janjaali/agent-plugin
+claude plugin install janjaali-agent-plugin@janjaali-agent-plugin
+```
+
+`.claude-plugin/marketplace.json` is Claude Code's discovery file. Like the Copilot CLI one, it points at the repository root. It sets no version, as Claude Code takes it from `plugin.json`.
+
 ### Other Agent Plugins-compatible clients
 
 Any client that implements the Agent Plugins specification can load this repository directly as a plugin — point it at the repository root, where `plugin.json` lives.
@@ -33,6 +44,7 @@ plugin.json                       # Agent Plugins manifest ($schema: https://age
 skills/<skill-name>/SKILL.md      # Skill definition (YAML frontmatter: name, description)
 skills/<skill-name>/...           # Optional supporting files (for example, references/ with ADRs for code-development, git-development and scala-development)
 .github/plugin/marketplace.json   # Copilot CLI marketplace wrapper, not part of the Agent Plugins spec
+.claude-plugin/marketplace.json   # Claude Code marketplace wrapper, not part of the Agent Plugins spec
 docs/changes/CR-NNNN-*.md         # Change Records for every change to a skill or its references
 ```
 
@@ -61,6 +73,8 @@ Keep the version identical in all three places in the same commit as the change:
 - `metadata.version` in `.github/plugin/marketplace.json`.
 - `plugins[0].version` in `.github/plugin/marketplace.json`.
 
+The `Verify versions` GitHub Actions workflow fails when these differ, or when a `v*` tag does not name the version.
+
 ## Releasing
 
 After the version-bump commit is pushed to `main`, publish a release for it:
@@ -70,4 +84,4 @@ After the version-bump commit is pushed to `main`, publish a release for it:
 
 ## Why `marketplace.json`?
 
-The [Agent Plugins specification](https://agent-plugins.org/specification) defines only the portable plugin package itself (`plugin.json`, `skills/`, `mcp.json`); it explicitly leaves distribution, installation, and discovery to each client. A marketplace index format isn't standardized yet — it's an open, unresolved proposal in the spec's own discussion tracker. `.github/plugin/marketplace.json` here exists solely so GitHub Copilot CLI can register and browse this repository as a marketplace ahead of its removal of direct repo installs; it has no bearing on the plugin's portability or spec conformance.
+The [Agent Plugins specification](https://agent-plugins.org/specification) defines only the portable plugin package itself (`plugin.json`, `skills/`, `mcp.json`); it explicitly leaves distribution, installation, and discovery to each client. A marketplace index format isn't standardized yet — it's an open, unresolved proposal in the spec's own discussion tracker. The two `marketplace.json` files here exist solely so that GitHub Copilot CLI (`.github/plugin/`) and Claude Code (`.claude-plugin/`) can register and browse this repository as a marketplace; they have no bearing on the plugin's portability or spec conformance.

@@ -1,0 +1,17 @@
+{
+  "name": "janjaali-agent-plugin",
+  "owner": {
+    "name": "janjaali",
+    "email": "ghashange@live.com"
+  },
+  "metadata": {
+    "description": "Marketplace wrapper for the janjaali-agent-plugin Agent Plugin — reusable, agent-agnostic skills."
+  },
+  "plugins": [
+    {
+      "name": "janjaali-agent-plugin",
+      "description": "Reusable, agent-agnostic skills: general code and markdown conventions, Scala development conventions, and a spec-driven development workflow.",
+      "source": "./"
+    }
+  ]
+}

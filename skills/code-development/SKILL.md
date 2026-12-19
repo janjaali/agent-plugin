@@ -1,6 +1,6 @@
 ---
 name: code-development
-description: General conventions for writing and documenting code and markdown in any language or repo. Covers markdown formatting (uppercase filenames, no hard-wrapped prose), pinned dependency versions, code structure, doc comments, why-comments, ~80-column line width, and no trailing commas. Applies whenever generating, editing, or reviewing source code, configuration, or markdown files.
+description: General conventions for writing and documenting code and markdown in any language or repo. Covers markdown formatting (uppercase filenames, no hard-wrapped prose), Mermaid diagrams, pinned dependency versions, code structure, doc comments, why-comments, ~80-column line width, and no trailing commas. Applies whenever generating, editing, or reviewing source code, configuration, or markdown files, or drafting a diagram.
 ---
 
 # Code Development
@@ -10,6 +10,10 @@ Each item below is a brief summary. Full rationale, decision text, and checklist
 ## Markdown
 
 - **CODE-0001** (`references/CODE-0001-MARKDOWN-FORMATTING.md`) — Uppercase basenames with a lowercase `.md` extension, and no hard-wrapping of prose. Fenced code blocks in markdown are code, so the code rules below apply to them.
+
+## Diagrams
+
+- **CODE-0005** (`references/CODE-0005-DIAGRAM-DESIGN-LANGUAGE.md`) — Diagrams in markdown are Mermaid. In flowcharts, containers, triggers, workflows, files, data stores and tools each have one shape and color.
 
 ## Code
 
@@ -22,7 +26,7 @@ Each item below is a brief summary. Full rationale, decision text, and checklist
 
 ## When applying a decision
 
-1. Identify which categories apply to the files being written or changed: markdown, code, dependencies, or several.
+1. Identify which categories apply to the files being written or changed: markdown, diagrams, code, dependencies, or several.
 2. Read the full record for any decision that will be applied — the summary above is orientation only.
 3. Before finishing, check new and changed content against each applicable record's implementation checklist.
 4. If a more specific convention conflicts with a decision, follow the specific one.

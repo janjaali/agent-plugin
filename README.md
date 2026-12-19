@@ -46,6 +46,7 @@ skills/<skill-name>/...           # Optional supporting files (for example, refe
 .github/plugin/marketplace.json   # Copilot CLI marketplace wrapper, not part of the Agent Plugins spec
 .claude-plugin/marketplace.json   # Claude Code marketplace wrapper, not part of the Agent Plugins spec
 docs/changes/CR-NNNN-*.md         # Change Records for every change to a skill or its references
+renovate.json5                    # Opts in to dependency updates by janjaali/renovate-github-actions
 ```
 
 This repository is a single plugin, not a marketplace of plugins — `plugin.json` sits at the repository root and every skill is a subdirectory of `skills/`.

@@ -32,7 +32,7 @@ Any client that implements the Agent Plugins specification can load this reposit
 
 ## Skills
 
-- `skills/code-development` — general conventions for markdown and code (`skills/code-development/references/`): uppercase markdown filenames, no hard-wrapped prose, structure, doc comments, why-comments, ~80-column line widths, and no trailing commas.
+- `skills/code-development` — general conventions for markdown and code (`skills/code-development/references/`): uppercase markdown filenames, no hard-wrapped prose, structure, doc comments, why-comments, ~80-column line widths, no trailing commas, and pinned dependency versions.
 - `skills/git-development` — git conventions for agents (`skills/git-development/references/`): the agent commits and pushes only when asked (staging only the files it modified), and commit messages have a period-terminated subject plus a detailed body.
 - `skills/scala-development` — Scala conventions (`skills/scala-development/references/`) for test structure, file hygiene, sequence literal style, exhaustive pattern matching, HOCON comment syntax, and validation object return types.
 - `skills/spec-driven-development` — a spec-driven development workflow producing SPEC.md and companion documents (DESIGN.md, DOMAIN.md, DATABASE.md, KAFKA.md, CONVENTIONS.md).

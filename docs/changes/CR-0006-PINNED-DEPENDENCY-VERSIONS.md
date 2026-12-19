@@ -1,0 +1,29 @@
+# CR-0006 — Pin Dependency Versions
+
+## Status
+
+In Progress
+
+## Summary
+
+No convention requires exact dependency versions. Add CODE-0004 to the `code-development` skill and apply it to this repository's workflow. Released as plugin version 2.1.0.
+
+## Spec Changes
+
+### [`skills/code-development/SKILL.md`](../../skills/code-development/SKILL.md)
+
+#### Added — CODE-0004 — Pinned Dependency Versions
+
+Every dependency is declared with an exact version, including build plugins, tools, CI actions, runner images and container images. No ranges, wildcards or `latest`. The full record is [CODE-0004](../../skills/code-development/references/CODE-0004-PINNED-DEPENDENCY-VERSIONS.md).
+
+## Companion Document Changes
+
+- `README.md` — mention pinned dependency versions in the skill's summary.
+
+## Impact
+
+Plugin version moves from 2.0.0 to 2.1.0 in `plugin.json` and both version fields of `.github/plugin/marketplace.json`. The `Verify versions` workflow uses `actions/checkout@v7.0.1` on `ubuntu-26.04` instead of `v7` on `ubuntu-latest`.
+
+## Related
+
+- [CR-0005](./CR-0005-VERIFY-PLUGIN-VERSIONS.md)

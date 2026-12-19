@@ -2,7 +2,7 @@
 
 ## Status
 
-Draft
+Implemented
 
 ## Summary
 
@@ -72,10 +72,6 @@ The `description` of the skill also names diagrams, so that the skill applies wh
 Plugin version moves from 2.1.0 to 2.2.0 in `plugin.json` and both version fields of `.github/plugin/marketplace.json`. Existing diagrams are not restyled by this change.
 
 Mermaid on GitHub cannot import styles, so every diagram repeats the class definitions, and a changed color has to be applied to existing diagrams by hand.
-
-## Open Questions
-
-- The `@{ shape: doc }` syntax needs a recent Mermaid version. [MERMAID-TEST](../MERMAID-TEST.md) checks every shape on GitHub before CODE-0005 is written. If GitHub does not render the page shape, a classic shape for files has to be chosen.
 
 ## Related
 

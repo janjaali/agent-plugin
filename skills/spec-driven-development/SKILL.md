@@ -168,6 +168,8 @@ Bulleted list of the decisions with the most leverage on the design, each with a
 
 ## Architecture
 
+Flowcharts follow CODE-0005 of the `code-development` skill.
+
 ### System Context
 
 Mermaid `flowchart LR`: this component among the systems/services it talks to — caller(s) → this component → downstream components/systems, edge labels state the purpose of each interaction. Repository/persistence nodes use `[(...)]`.

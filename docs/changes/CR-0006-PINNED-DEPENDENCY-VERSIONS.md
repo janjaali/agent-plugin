@@ -14,7 +14,7 @@ No convention requires exact dependency versions. Add CODE-0004 to the `code-dev
 
 #### Added — CODE-0004 — Pinned Dependency Versions
 
-Every dependency is declared with an exact version, including build plugins, tools, CI actions, runner images and container images. No ranges, wildcards or `latest`. The full record is [CODE-0004](../../skills/code-development/references/CODE-0004-PINNED-DEPENDENCY-VERSIONS.md).
+Every dependency is declared with an exact version, including build plugins, tools, CI actions, runner images and container images. No ranges, wildcards or `latest`. A mutable tag is replaced by the commit SHA or image digest, with the version as a comment. The full record is [CODE-0004](../../skills/code-development/references/CODE-0004-PINNED-DEPENDENCY-VERSIONS.md).
 
 ## Companion Document Changes
 
@@ -22,7 +22,7 @@ Every dependency is declared with an exact version, including build plugins, too
 
 ## Impact
 
-Plugin version moves from 2.0.0 to 2.1.0 in `plugin.json` and both version fields of `.github/plugin/marketplace.json`. The `Verify versions` workflow uses `actions/checkout@v7.0.1` on `ubuntu-26.04` instead of `v7` on `ubuntu-latest`.
+Plugin version moves from 2.0.0 to 2.1.0 in `plugin.json` and both version fields of `.github/plugin/marketplace.json`. The `Verify versions` workflow pins `actions/checkout` to the commit SHA of v7.0.1 and runs on `ubuntu-26.04` instead of using `v7` on `ubuntu-latest`.
 
 ## Related
 

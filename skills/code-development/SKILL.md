@@ -18,7 +18,7 @@ Each item below is a brief summary. Full rationale, decision text, and checklist
 
 ## Dependencies
 
-- **CODE-0004** (`references/CODE-0004-PINNED-DEPENDENCY-VERSIONS.md`) — Every dependency is declared with an exact version, including build plugins, tools, CI actions, runner images and container images. No ranges, wildcards or `latest`.
+- **CODE-0004** (`references/CODE-0004-PINNED-DEPENDENCY-VERSIONS.md`) — Every dependency is declared with an exact version, including build plugins, tools, CI actions, runner images and container images. No ranges, wildcards or `latest`, and a commit SHA or digest, with the version as a comment, instead of a mutable tag.
 
 ## When applying a decision
 
